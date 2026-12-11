@@ -42,7 +42,7 @@ jobs:
           go-version: stable
           cache: false
       - name: install ship
-        run: go install github.com/GregoireF/ship-it/cmd/ship@v0.1.0 # pin: ship
+        run: go install github.com/GregoireF/ship-it/cmd/ship@v0.1.2 # pin: ship
       - name: label
         env:
           GH_TOKEN: ${{ github.token }}
