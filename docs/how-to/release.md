@@ -24,9 +24,11 @@ Releases are built by [dist](https://github.com/axodotdev/cargo-dist) from a `v*
 ## One-time setup
 
 - Environment `release` with a required reviewer: the human gate before publishing.
-- A crates.io API token scoped to `publish-new` and `publish-update` for `kiwa` and
-  `kiwa-core`, stored as the environment secret `CARGO_REGISTRY_TOKEN` of `release`
-  (`gh secret set CARGO_REGISTRY_TOKEN --env release -R GregoireF/kiwa`, pasted at the prompt).
+- crates.io trusted publishing, no token: in the settings of `kiwa` and of `kiwa-core` on
+  crates.io, a GitHub trusted publisher with owner `GregoireF`, repository `kiwa`, workflow
+  `release.yml` and environment `release`. crates.io matches the OIDC `workflow_ref` claim,
+  which names the calling workflow, not `publish-crates.yml`. A new crate is published once
+  by hand before it can have one.
 - Repository variable `CODE_SCANNING=true` once code scanning is available (public repository).
 - Ruleset on `main`: pull request required, required checks `ci passed`, `title`, `zizmor`,
   `actionlint`, `signoff`.
