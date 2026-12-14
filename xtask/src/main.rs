@@ -35,7 +35,7 @@ const BUDGETS: &[(&str, Duration)] = &[
 /// Tools pinned in workflows that Dependabot cannot update. Keep in sync with
 /// .github/workflows (search for `# pin:`).
 const PINS: &[(&str, &str, &str)] = &[
-    ("zizmor", "zizmorcore/zizmor", "1.31.1"),
+    ("zizmor", "zizmorcore/zizmor", "1.33.1"),
     ("actionlint", "rhysd/actionlint", "1.7.12"),
     ("dist", "axodotdev/cargo-dist", "0.34.0"),
     ("ship", "GregoireF/ship-it", "0.1.0"),
