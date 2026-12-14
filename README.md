@@ -13,6 +13,7 @@ One fuzzy search over every task of every project on your machine, for you and f
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/GregoireF/kiwa/badge)](https://scorecard.dev/viewer/?uri=github.com/GregoireF/kiwa)
 <br>
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#license)
+[![SLSA Build Level 2](https://slsa.dev/images/gh-badge-level2.svg)](#install)
 [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange?logo=rust)](Cargo.toml)
 [![docs.rs](https://img.shields.io/docsrs/kiwa-core?label=docs.rs%20kiwa-core)](https://docs.rs/kiwa-core)
 [![Good first issues](https://img.shields.io/github/issues/GregoireF/kiwa/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/GregoireF/kiwa/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
@@ -106,6 +107,14 @@ Each [release](https://github.com/GregoireF/kiwa/releases) also has shell and Po
 installers, archives for 7 platforms, an SBOM and build provenance. The
 [tap's catalog page](https://gregoiref.github.io/homebrew-tap/kiwa/) lists every package manager
 that serves kiwa (Homebrew, Scoop, WinGet, Nix, aqua) and how to verify a download.
+
+The build provenance is signed by the release workflow (SLSA Build Level 2). To check an archive
+yourself:
+
+```sh
+gh release download -R GregoireF/kiwa -p 'kiwa-x86_64-unknown-linux-gnu.tar.xz'   # latest release
+gh attestation verify kiwa-x86_64-unknown-linux-gnu.tar.xz -R GregoireF/kiwa
+```
 
 The program is `kiwa`, and every channel above also installs the short name `kw`, used in this
 documentation. Linux distribution packages will install `kiwa` only, because Debian's `kworkflow`
