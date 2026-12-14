@@ -28,3 +28,5 @@ jobs:
         with:
           title: ${{ github.event.pull_request.title }}
           version: 0.2.0 # pin: ship
+          # Checks the archive's SLSA build provenance, not only its checksum.
+          verify-attestation: "true"
