@@ -24,7 +24,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: GregoireF/ship-it/actions/check-title@774c758171f9e255e79a9321e5e654848a856902 # v0.1.2
+      - uses: GregoireF/ship-it/actions/check-title@7aae474504d67a959c6ed7db604b3ceec78ccd46 # v0.2.0
         with:
           title: ${{ github.event.pull_request.title }}
-          version: 0.1.2 # pin: ship
+          version: 0.2.0 # pin: ship
