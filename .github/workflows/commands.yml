@@ -55,7 +55,7 @@ jobs:
           - \`/ready\`: on your pull request, ask for a review.
           - \`/help\`: this message.
 
-          Useful links: [CONTRIBUTING]($base/blob/main/CONTRIBUTING.md), the [good first issues]($free) still free, the [conventions]($base/blob/main/CONTRIBUTING.md#5-commit) for titles and commits, and [Discussions]($base/discussions) for questions and ideas."
+          Useful links: [CONTRIBUTING]($base/blob/main/CONTRIBUTING.md), the [good first issues]($free) still free, the [conventions]($base/blob/main/CONTRIBUTING.md#5-commit) for titles and commits, and [SUPPORT]($base/blob/main/SUPPORT.md) for questions and ideas."
           # Two days back: a run GitHub dropped or delayed loses no command, and
           # the 🚀 reaction keeps each one handled once.
           since="$(date -u -d '-2 days' +%Y-%m-%dT%H:%M:%SZ)"
