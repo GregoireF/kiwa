@@ -10,7 +10,7 @@ clearer error message, a missing task in a detector.
 - **Taking an issue?** Comment `/take` on it: it is assigned to you, so two people do not write
   the same change. `/release` gives it back, `/help` lists the commands.
 - **A bigger idea?** Open a [feature request](https://github.com/GregoireF/kiwa/issues/new/choose)
-  or a [discussion](https://github.com/GregoireF/kiwa/discussions) before writing code.
+  before writing code.
 - **A security problem?** Never in a public issue: see [SECURITY.md](SECURITY.md).
 
 ## 1. Set up
@@ -119,7 +119,7 @@ A detector turns a manifest into tasks, by reading files only.
 4. **Test it:** a unit test in `detect.rs` for the parsing, and a fixture in `examples/demo` if
    it is a common tool. A parser of free-form text also gets a fuzz target in `fuzz/`.
 5. **Document it:** the ecosystem list in the README, and a `CHANGELOG.md` entry under
-   `Unreleased`.
+   `[Unreleased]`.
 
 ## Rules
 

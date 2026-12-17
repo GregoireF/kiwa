@@ -7,7 +7,7 @@ One fuzzy search over every task of every project on your machine, for you and f
 
 [![CI](https://github.com/GregoireF/kiwa/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/GregoireF/kiwa/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/GregoireF/kiwa/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/GregoireF/kiwa/actions/workflows/codeql.yml)
-[![Release](https://img.shields.io/github/v/release/GregoireF/kiwa?include_prereleases&sort=semver)](https://github.com/GregoireF/kiwa/releases)
+[![Release](https://img.shields.io/github/v/release/GregoireF/kiwa?sort=semver)](https://github.com/GregoireF/kiwa/releases)
 [![crates.io](https://img.shields.io/crates/v/kiwa?logo=rust)](https://crates.io/crates/kiwa)
 [![Downloads](https://img.shields.io/github/downloads/GregoireF/kiwa/total)](https://github.com/GregoireF/kiwa/releases)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/GregoireF/kiwa/badge)](https://scorecard.dev/viewer/?uri=github.com/GregoireF/kiwa)
@@ -23,7 +23,7 @@ One fuzzy search over every task of every project on your machine, for you and f
 [![provenance](https://img.shields.io/endpoint?url=https://gregoiref.github.io/homebrew-tap/badges/kiwa/provenance.json)](https://gregoiref.github.io/homebrew-tap/kiwa/)
 [![install-tests](https://img.shields.io/endpoint?url=https://gregoiref.github.io/homebrew-tap/badges/kiwa/install-tests.json)](https://gregoiref.github.io/homebrew-tap/kiwa/)
 
-[Install](#install) · [Quick start](docs/tutorials/first-run.md) · [Documentation](docs/README.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+[Install](#install) · [Quick start](#quick-start) · [Documentation](docs/README.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
 <img src="docs/demo/demo.gif" alt="kiwa: the picker on a polyglot folder, a fuzzy search that runs a task, the workspace switcher, a project card, a setup plan and the JSON an agent gets" width="880">
 
@@ -34,7 +34,7 @@ One fuzzy search over every task of every project on your machine, for you and f
 My dev folder holds dozens of projects, and no two start the same way: `pnpm dev`, `npm run
 dev`, `cargo run`, `just watch`, `./gradlew bootRun`, `uv run`, `make plan`. Before running
 anything, I `cd` in, open the manifest, look at the lockfile to guess the package manager, and
-try to remember the script's name. A minute each time, ten times a day.
+try to remember the script's name. A minute each time, 10 times a day.
 
 Most tools that help know one ecosystem: they read `package.json` and stop there. Coding agents
 now guess the same way, with less context: they run `npm` in a pnpm project, pass arguments the
@@ -109,10 +109,11 @@ installers, archives for 7 platforms, an SBOM and build provenance. The
 that serves kiwa (Homebrew, Scoop, WinGet, Nix, aqua) and how to verify a download.
 
 The build provenance is signed by the release workflow (SLSA Build Level 2). To check an archive
-yourself:
+yourself, verify its checksum, then its provenance:
 
 ```sh
-gh release download -R GregoireF/kiwa -p 'kiwa-x86_64-unknown-linux-gnu.tar.xz'   # latest release
+gh release download -R GregoireF/kiwa -p 'kiwa-x86_64-unknown-linux-gnu.tar.xz*'  # latest release
+sha256sum -c kiwa-x86_64-unknown-linux-gnu.tar.xz.sha256
 gh attestation verify kiwa-x86_64-unknown-linux-gnu.tar.xz -R GregoireF/kiwa
 ```
 
@@ -120,7 +121,7 @@ The program is `kiwa`, and every channel above also installs the short name `kw`
 documentation. Linux distribution packages will install `kiwa` only, because Debian's `kworkflow`
 already ships a `kw`; `kiwa shell-init <shell> --name kw` adds the short name when it is free.
 
-## Use
+## Quick start
 
 ```sh
 kw                       # the picker; the first time, choose your project folders
@@ -151,14 +152,14 @@ One line in your shell profile adds `kcd <project>` to jump into a project, and 
 
 ## Documentation
 
-- **Start:** [your first five minutes with kw](docs/tutorials/first-run.md).
-- **Guides:** [shell integration](docs/how-to/shell-integration.md),
+- **Tutorials:** [your first 5 minutes with kw](docs/tutorials/first-run.md).
+- **How-to guides:** [shell integration](docs/how-to/shell-integration.md),
   [use kw from an AI agent](docs/how-to/use-with-agents.md),
   [troubleshoot](docs/how-to/troubleshoot.md).
 - **Reference:** [commands and keys](docs/reference/cli.md),
   [configuration](docs/reference/configuration.md),
   [JSON and exit codes](docs/reference/json-and-exit-codes.md).
-- **Background:** [architecture](docs/explanation/architecture.md),
+- **Explanation:** [architecture](docs/explanation/architecture.md),
   [decision records](docs/adr/README.md). Everything is in the [documentation index](docs/README.md).
 
 ## Prior art
@@ -172,14 +173,17 @@ Interactive script runners are not new, and kiwa owes ideas to those that came f
 and [Task](https://taskfile.dev) for task runners. kiwa's take: every ecosystem at once, static
 detection, and a JSON contract for agents.
 
+## Security
+
+Report a vulnerability privately, as [SECURITY.md](SECURITY.md) describes. [Install](#install) shows
+how to check a download's checksum and build provenance.
+
 ## Contributing
 
 Contributions of every size are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) walks through the
 setup, the checks and a first detector; the
 [good first issues](https://github.com/GregoireF/kiwa/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
-are a good place to start. Questions go to
-[Discussions](https://github.com/GregoireF/kiwa/discussions), security reports to
-[SECURITY.md](SECURITY.md).
+are a good place to start. Questions go to [SUPPORT.md](SUPPORT.md).
 
 ## License
 
