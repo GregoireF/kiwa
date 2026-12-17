@@ -38,6 +38,10 @@ jobs:
       checks: read # name the red checks of a pull request
       statuses: read # name the red statuses of a pull request
     steps:
+      # Write token in this job: audit mode until its egress list is measured.
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - name: answer the commands
         env:
           GH_TOKEN: ${{ github.token }}

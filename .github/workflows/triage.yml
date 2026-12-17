@@ -33,6 +33,10 @@ jobs:
       pull-requests: write # list pull requests and their files, and label them
       issues: write # labels on issues
     steps:
+      # Write token in this job: audit mode until its egress list is measured.
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       # ship works from a checkout: it reads the repository from the `origin` remote.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -70,6 +74,10 @@ jobs:
       issues: write # comment on a new issue
       pull-requests: write # comment on a pull request
     steps:
+      # Write token in this job: audit mode until its egress list is measured.
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - name: welcome
         env:
           GH_TOKEN: ${{ github.token }}

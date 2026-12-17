@@ -29,6 +29,10 @@ jobs:
     env:
       PLAN: ${{ inputs.plan }}
     steps:
+      # OIDC token in this job: audit mode until its egress list is measured.
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - name: read the plan
         id: meta
         run: |

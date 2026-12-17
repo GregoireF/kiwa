@@ -16,7 +16,9 @@
 //! - no `container:` (dist sets none for kiwa's targets), so no rustup step for one;
 //! - dist and cargo-cyclonedx come from their release archives, checked by SHA-256, instead of
 //!   an installer script piped to `sh` (Scorecard: pinned dependencies);
-//! - `steps.cargo-cyclonedx.output.paths` reads `outputs`, so the SBOMs are uploaded.
+//! - `steps.cargo-cyclonedx.output.paths` reads `outputs`, so the SBOMs are uploaded;
+//! - the jobs that hold a write or OIDC token (plan, build-local-artifacts, host) start with
+//!   harden-runner in audit mode; custom-publish-crates gets it in publish-crates.yml.
 //!
 //! Each rewrite is idempotent and fails when dist's output no longer has the expected shape, so
 //! a dist upgrade that changes the template is noticed instead of silently left unhardened.
@@ -156,6 +158,21 @@ const REWRITES: &[Rewrite] = &[
         why: "custom publish job: contents: read and id-token: write, no secrets",
         from: "    secrets: inherit\n    # publish jobs get escalated permissions\n    permissions:\n      \"id-token\": \"write\"\n      \"packages\": \"write\"\n",
         to: "    # crates.io trusted publishing: the publish workflow trades its OIDC token for a\n    # short-lived crates.io token, so it needs no secrets and no packages.\n    permissions:\n      \"contents\": \"read\"\n      \"id-token\": \"write\"\n",
+    },
+    Rewrite {
+        why: "plan: harden-runner first, the job holds contents: write",
+        from: "      publishing: ${{ !github.event.pull_request }}\n    env:\n      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n    steps:\n",
+        to: "      publishing: ${{ !github.event.pull_request }}\n    env:\n      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n    steps:\n      # Write token in this job: audit mode until its egress list is measured.\n      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0\n        with:\n          egress-policy: audit\n",
+    },
+    Rewrite {
+        why: "build-local-artifacts: harden-runner first, the job holds id-token: write",
+        from: "      \"id-token\": \"write\"\n    steps:\n      - name: enable windows longpaths\n",
+        to: "      \"id-token\": \"write\"\n    steps:\n      # OIDC token in this job: audit mode until its egress list is measured.\n      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0\n        with:\n          egress-policy: audit\n      - name: enable windows longpaths\n",
+    },
+    Rewrite {
+        why: "host: harden-runner first, the job holds contents: write",
+        from: "      val: ${{ steps.host.outputs.manifest }}\n    steps:\n",
+        to: "      val: ${{ steps.host.outputs.manifest }}\n    steps:\n      # Write token in this job: audit mode until its egress list is measured.\n      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0\n        with:\n          egress-policy: audit\n",
     },
     Rewrite {
         why: "announce: read only",
