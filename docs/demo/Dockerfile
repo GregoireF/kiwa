@@ -8,7 +8,7 @@ WORKDIR /src
 COPY . .
 RUN cargo build --release --locked -p kiwa
 
-FROM ghcr.io/charmbracelet/vhs:v0.12.1@sha256:ea49a6a1c529be83153e88321892b5585964418f0b9055e8c1e0d732194234a3
+FROM ghcr.io/charmbracelet/vhs:v2.0.1@sha256:fa3ee7d3a83ff04336b62cb9071ba81ad6a8ef3f55942d15b3d3cc40252b961c
 # Node and npm run the demo's `hello greet` task. The image follows Debian `stable`, whose codename
 # changes between releases (bookworm → trixie): accept it rather than fail.
 RUN apt-get update --allow-releaseinfo-change \
